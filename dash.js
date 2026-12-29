@@ -51,7 +51,7 @@ function muscleStats(start, comD = painelComD()) {
     // sem treinos no período: mostra o que o programa prevê numa semana, pelos dias marcados nos ajustes
     planned = true; weeks = 1;
     const dias = Object.values(S.schedule), nRot = dias.filter(v => v && v !== EXTRA).length;
-    const vezes = w => w === EXTRA ? dias.filter(v => v === EXTRA).length : nRot / ROT.length;
+    const vezes = w => w === EXTRA ? dias.filter(v => v === EXTRA).length : nRot / (ROT.length || 1);
     Object.keys(PROGRAM).forEach(w => PROGRAM[w].blocks.forEach((b, i) => {
       const n = getCount(w, i) * vezes(w);
       (b.superset ? b.items.map(x => x.ex) : [b.ex]).forEach(ex => { const map = MG[ex] || {}; for (const m in map) {
@@ -198,7 +198,7 @@ function renderProgress() {
     <div class="panel">${barChart(freq, { unit: 'treinos', goal: 3 })}</div>
 
     <div class="sec">Músculos trabalhados ${planned ? '· plano semanal' : ''}</div>
-    <div class="chips dchips"><button class="${comD ? '' : 'on'}" data-act="painelD" data-v="0">Sem o core</button><button class="${comD ? 'on' : ''}" data-act="painelD" data-v="1">Com o core</button><span>vale para o mapa e o ranking</span></div>
+    ${PROGRAM[EXTRA] ? `<div class="chips dchips"><button class="${comD ? '' : 'on'}" data-act="painelD" data-v="0">Sem o core</button><button class="${comD ? 'on' : ''}" data-act="painelD" data-v="1">Com o core</button><span>vale para o mapa e o ranking</span></div>` : ''}
     <div class="panel">
       ${planned ? `<p class="note">Nenhum treino registrado no período. O mapa mostra o que o programa prevê numa semana pelos dias marcados nos ajustes (${comD ? 'força + core' : 'só força'}).</p>` : ''}
       ${bodyMap(res)}
@@ -299,5 +299,5 @@ function overviewHTML(hoje) {
     return `<g class="mh${v > 0 ? '' : ' zero'}" style="--f:${h.c};--o:${h.o}">${sh}</g>`; }).join('')}</svg>`;
   const cards = Object.keys(PROGRAM).map(w => { const res = workoutMuscles(w);
     return `<button class="ov-card${w === hoje ? ' hoje' : ''}" data-act="open" data-w="${w}"><div class="ov-figs">${svg(res, 'front')}${svg(res, 'back')}</div><b>${w}</b><span>~${workoutTime(w).est} min</span></button>`; }).join('');
-  return `<div class="ov" style="grid-template-columns:repeat(${Object.keys(PROGRAM).length},1fr)"><svg width="0" height="0" style="position:absolute"><filter id="ov-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter></svg>${cards}</div>`;
+  return `<div class="ov" style="grid-template-columns:repeat(${Math.min(4, Object.keys(PROGRAM).length)},1fr)"><svg width="0" height="0" style="position:absolute"><filter id="ov-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter></svg>${cards}</div>`;
 }

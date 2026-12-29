@@ -1,8 +1,8 @@
 // Service worker do TreinoUp BQ1: guarda o app para funcionar offline.
 // Ao mudar qualquer arquivo do app, aumente a versão abaixo E o ?v= no index.html.
 // Os caches deste app começam com 'bq1-' e só eles são apagados aqui, para não mexer em outro app do mesmo site.
-const CACHE = 'bq1-v6';
-const FILES = ['./', 'index.html', 'style.css', 'app.js', 'data.js', 'db.js', 'views.js', 'dash.js', 'nutri.js', 'backup.js', 'cal.js', 'exfig.js', 'body.js', 'food.js', 'data/alimentos.json', 'manifest.webmanifest',
+const CACHE = 'bq1-v7';
+const FILES = ['./', 'index.html', 'style.css', 'app.js', 'edit.js', 'data.js', 'db.js', 'views.js', 'dash.js', 'nutri.js', 'backup.js', 'cal.js', 'exfig.js', 'body.js', 'food.js', 'data/alimentos.json', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   'img/body-front.svg', 'img/body-back.svg'];
 

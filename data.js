@@ -108,19 +108,22 @@ const EXERCISES = {
 };
 Object.values(EXERCISES).forEach(e => { if (!e.cues.includes(RESPIRA)) e.cues.push(RESPIRA); });
 
-// Vídeo padrão de cada exercício (canais escolhidos: Leandro Twin, Jeremy Ethier, Hosaka Personal).
+// Vídeo padrão de cada exercício. Prioridade: Jeremy Ethier; sem vídeo dele, Leandro Twin ou fisioterapeutas.
 // Se a pessoa colar outro link no app, o dela vale no lugar deste.
 const VIDEOS = {
-  goblet_squat: 'zgk71dUUt0Y', leg_press_45: 'nY8UsiAqwds', seated_leg_extension: 'el3oHblB5DM',
+  goblet_squat: 'gcNh17Ckjgg', leg_press_45: 'nY8UsiAqwds', seated_leg_extension: 'el3oHblB5DM',
   lying_leg_curl: '2-ULaRrQa7c', standing_calf_raise: '824pMjvGXgc', lat_pulldown: 'pJM_rHhluK8',
-  flat_db_press: 'EZMYCLKuGow', seated_db_shoulder_press: 'EuQAfhXBEvs', cable_pushdown: 'dTqDKC0D6P4',
-  barbell_curl: 'Q8TqfD8E7BU', seated_cable_row: 'OZm1LtuJ8l0',
+  flat_db_press: 'QsYre__-aro', seated_db_shoulder_press: 'QAQ64hK4Xxs', cable_pushdown: '3jxrjl4B8-U',
+  barbell_curl: 'jjnJHhzZUUM', seated_cable_row: 'OZm1LtuJ8l0',
   diaphragmatic_breathing: 'W9Gx6sT-W1A', glute_bridge_breathing: 'PhTDzR0TpZs', dead_bug_adapted: 'GbSC02oU3To',
   bear_hold: 'Z68gfocVEh0',
 };
+const JER = 'Jeremy Ethier, em inglês';
 const FISIO = 'fisioterapeutas da Hinge Health (em inglês; dá para ligar a legenda traduzida no ⚙ do vídeo)';
 const VIDEO_AUTOR = {
-  seated_db_shoulder_press: 'Leandro Twin (mostra com barra; a técnica é a mesma com halteres)',
+  goblet_squat: JER + ' · técnica do agachamento (ele mostra com barra)', flat_db_press: JER + ' · erros do supino com halteres',
+  seated_db_shoulder_press: JER + ' · desenvolvimento (ele mostra com barra; a técnica é a mesma com halteres)',
+  cable_pushdown: JER + ' · erros no treino de tríceps', barbell_curl: JER + ' · erros da rosca bíceps',
   seated_cable_row: 'Dr. Paulo Gentil, pesquisador em treinamento de força (UFG)',
   diaphragmatic_breathing: FISIO, glute_bridge_breathing: FISIO + '. Faça a versão da série: soltando o ar ao subir', dead_bug_adapted: FISIO + '. Na série, estique só a perna e mantenha a lombar apoiada',
   bear_hold: 'E3 Rehab, clínica de fisioterapia (sem fala; joelhos só 2 a 4 dedos do chão e sem prender o ar)',
@@ -166,8 +169,7 @@ const PROGRAM = {
 };
 
 // A e B alternam (3 a 4x na semana); o core (C) é diário: antes do treino ou em casa.
-const ROT = ['A', 'B'];
-const EXTRA = 'C';
+let ROT = ['A', 'B'], EXTRA = 'C'; // o editor de treinos pode mudar
 
 // Semana: 0=dom ... 6=sáb. Seg, qua e sex = força (A/B alternando); demais dias = core.
 const DEFAULT_SCHEDULE = { 1: 'A', 3: 'B', 5: 'A', 0: 'C', 2: 'C', 4: 'C', 6: 'C' };
