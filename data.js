@@ -114,9 +114,17 @@ const VIDEOS = {
   goblet_squat: 'zgk71dUUt0Y', leg_press_45: 'nY8UsiAqwds', seated_leg_extension: 'el3oHblB5DM',
   lying_leg_curl: '2-ULaRrQa7c', standing_calf_raise: '824pMjvGXgc', lat_pulldown: 'pJM_rHhluK8',
   flat_db_press: 'EZMYCLKuGow', seated_db_shoulder_press: 'EuQAfhXBEvs', cable_pushdown: 'dTqDKC0D6P4',
-  barbell_curl: 'Q8TqfD8E7BU',
+  barbell_curl: 'Q8TqfD8E7BU', seated_cable_row: 'OZm1LtuJ8l0',
+  diaphragmatic_breathing: 'W9Gx6sT-W1A', glute_bridge_breathing: 'PhTDzR0TpZs', dead_bug_adapted: 'GbSC02oU3To',
+  bear_hold: 'Z68gfocVEh0',
 };
-const VIDEO_AUTOR = { seated_db_shoulder_press: 'Leandro Twin (mostra com barra; a técnica é a mesma com halteres)' };
+const FISIO = 'fisioterapeutas da Hinge Health (em inglês; dá para ligar a legenda traduzida no ⚙ do vídeo)';
+const VIDEO_AUTOR = {
+  seated_db_shoulder_press: 'Leandro Twin (mostra com barra; a técnica é a mesma com halteres)',
+  seated_cable_row: 'Dr. Paulo Gentil, pesquisador em treinamento de força (UFG)',
+  diaphragmatic_breathing: FISIO, glute_bridge_breathing: FISIO + '. Faça a versão da série: soltando o ar ao subir', dead_bug_adapted: FISIO + '. Na série, estique só a perna e mantenha a lombar apoiada',
+  bear_hold: 'E3 Rehab, clínica de fisioterapia (sem fala; joelhos só 2 a 4 dedos do chão e sem prender o ar)',
+};
 Object.entries(VIDEOS).forEach(([id, v]) => { EXERCISES[id].yt = 'https://www.youtube.com/watch?v=' + v; EXERCISES[id].ytAutor = VIDEO_AUTOR[id] || 'Leandro Twin'; });
 
 // p(...) => séries anteriores [kg, reps]; para 'bw' só reps.
