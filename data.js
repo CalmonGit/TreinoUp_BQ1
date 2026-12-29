@@ -108,6 +108,17 @@ const EXERCISES = {
 };
 Object.values(EXERCISES).forEach(e => { if (!e.cues.includes(RESPIRA)) e.cues.push(RESPIRA); });
 
+// Vídeo padrão de cada exercício (canais escolhidos: Leandro Twin, Jeremy Ethier, Hosaka Personal).
+// Se a pessoa colar outro link no app, o dela vale no lugar deste.
+const VIDEOS = {
+  goblet_squat: 'zgk71dUUt0Y', leg_press_45: 'nY8UsiAqwds', seated_leg_extension: 'el3oHblB5DM',
+  lying_leg_curl: '2-ULaRrQa7c', standing_calf_raise: '824pMjvGXgc', lat_pulldown: 'pJM_rHhluK8',
+  flat_db_press: 'EZMYCLKuGow', seated_db_shoulder_press: 'EuQAfhXBEvs', cable_pushdown: 'dTqDKC0D6P4',
+  barbell_curl: 'Q8TqfD8E7BU',
+};
+const VIDEO_AUTOR = { seated_db_shoulder_press: 'Leandro Twin (mostra com barra; a técnica é a mesma com halteres)' };
+Object.entries(VIDEOS).forEach(([id, v]) => { EXERCISES[id].yt = 'https://www.youtube.com/watch?v=' + v; EXERCISES[id].ytAutor = VIDEO_AUTOR[id] || 'Leandro Twin'; });
+
 // p(...) => séries anteriores [kg, reps]; para 'bw' só reps.
 const s = (...rows) => rows.map(r => Array.isArray(r) ? { kg: r[0], reps: r[1] } : { kg: null, reps: r });
 

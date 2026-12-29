@@ -149,8 +149,9 @@ function renderHome() {
 
 /* ---------------- TREINO ---------------- */
 const PALETTE = ['#f6d6c8', '#d6e4f6', '#dff3d8', '#f3e6c4', '#e6dcf6', '#f6d8e6'];
+const vidOf = id => S.videos[id] || (EXERCISES[id].yt ? { type: 'yt', url: EXERCISES[id].yt, padrao: true } : null);
 function thumb(id) {
-  const hasV = S.videos[id];
+  const hasV = vidOf(id);
   return `<button class="thumb fig" data-act="ex" data-id="${id}" aria-label="Ver ${esc(EXERCISES[id].name)}">${exThumbSVG(id)}${hasV ? '<span class="play">▶</span>' : ''}</button>`;
 }
 
@@ -474,7 +475,7 @@ function ytId(url) {
 function ytStart(url) { const m = String(url).match(/[?&](?:t|start)=(\d+)/); return m ? +m[1] : 0; }
 
 async function openExercise(id) {
-  const E = EXERCISES[id]; const v = S.videos[id];
+  const E = EXERCISES[id]; const v = vidOf(id);
   let player = `<div class="vid"><div class="novid">Sem vídeo ainda.<br>Cole um link do YouTube ou escolha um vídeo do celular.</div></div>`;
   if (v && v.type === 'yt') {
     const isShort = /shorts\//.test(v.url);
@@ -482,15 +483,15 @@ async function openExercise(id) {
   } else if (v && v.type === 'file') {
     player = `<div class="vid" id="vidbox"><div class="novid">Carregando vídeo…</div></div>`;
   }
-  const q = encodeURIComponent(`${E.en.replace(/\(.*?\)/g, '')} Jeremy Ethier Built With Science`);
+  const q = encodeURIComponent(`como fazer ${E.name.split(' (')[0]}`);
   openSheet(`<h2>${E.name}</h2><div class="en">${E.en}</div>
     ${exFigHTML(id)}
-    ${player}
+    ${player}${v && v.padrao ? `<div class="vautor">Vídeo: ${E.ytAutor}</div>` : ''}
     <div class="vbtns">
-      <button class="pri" id="v-link">🔗 Colar link do YouTube</button>
+      <button class="pri" id="v-link">🔗 ${v ? 'Trocar vídeo (link)' : 'Colar link do YouTube'}</button>
       <button id="v-file">📁 Vídeo do celular</button>
       <button id="v-search">🔎 Buscar no YouTube</button>
-      ${v ? '<button id="v-del">🗑 Remover vídeo</button>' : ''}
+      ${S.videos[id] ? `<button id="v-del">🗑 ${E.yt ? 'Voltar ao vídeo padrão' : 'Remover vídeo'}</button>` : ''}
     </div>
     <div class="meta"><span>${repsLabel(id)}</span><span>${E.unit === 'bw' ? 'Peso corporal' : E.unit === 'add' ? 'Peso corporal + carga extra' : 'Carga em kg'}</span></div>
     <div class="meta"><span>🎯 ${E.muscles}</span></div>
