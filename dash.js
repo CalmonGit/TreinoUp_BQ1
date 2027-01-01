@@ -87,10 +87,10 @@ function bodyMap(res) {
     const v = res[m].perWeek;
     return `<g class="mh${v > 0 ? '' : ' zero'}" data-m="${m}" style="--f:${heat(v)};--o:${heatO(v)}">${shape}</g>`;
   };
-  const draw = side => BODY_REG[side].map(([m, sh]) => M(m, sh)).join('');
+  const draw = side => BODY_REG_F[side].map(([m, sh]) => M(m, sh)).join('');
   const front = draw('front'), back = draw('back');
   const fig = (img, shapes, lbl) => `<div class="bm-fig"><svg viewBox="0 0 250 650">
-      <image href="img/body-${img}.svg" width="250" height="650" class="bm-img"/>${shapes}</svg><span>${lbl}</span></div>`;
+      <image href="img/foto-${img}.webp" width="250" height="650" class="bm-img"/>${shapes}</svg><span>${lbl}</span></div>`;
   return `<div class="bodymap">
     <svg width="0" height="0" style="position:absolute"><filter id="bm-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter></svg>
     ${fig('front', front, 'Frente')}${fig('back', back, 'Costas')}
@@ -261,11 +261,11 @@ function workoutTime(w) {
 function miniMapHTML(w) {
   const res = workoutMuscles(w);
   const fechado = localStorage.getItem('bq1.miniMapa') === '0';
-  const draw = side => BODY_REG[side].map(([m, sh]) => {
+  const draw = side => BODY_REG_F[side].map(([m, sh]) => {
     const v = res[m], h = heatT(v);
     return `<g class="mh${v > 0 ? '' : ' zero'}" style="--f:${h.c};--o:${h.o}">${sh}</g>`;
   }).join('');
-  const fig = side => `<svg viewBox="0 0 250 650"><image href="img/body-${side}.svg" width="250" height="650" class="bm-img"/>${draw(side)}</svg>`;
+  const fig = side => `<svg viewBox="0 0 250 650"><image href="img/foto-${side}.webp" width="250" height="650" class="bm-img"/>${draw(side)}</svg>`;
   const top = Object.keys(res).filter(m => res[m] > 0).sort((a, b) => res[b] - res[a]);
   const total = top.reduce((t, m) => t + res[m], 0) || 1, max = res[top[0]] || 1;
   const nome = m => ({ upperback: 'Meio das costas', hamstrings: 'Posteriores' })[m] || MUSCLES[m];
@@ -287,15 +287,15 @@ function miniMapHTML(w) {
 // bonequinho do treino do dia: de frente e, atrás e acima, de costas
 function heroFigHTML(w) {
   const res = workoutMuscles(w);
-  const draw = side => BODY_REG[side].map(([m, sh]) => { const v = res[m], h = heatT(v);
+  const draw = side => BODY_REG_F[side].map(([m, sh]) => { const v = res[m], h = heatT(v);
     return `<g class="mh${v > 0 ? '' : ' zero'}" style="--f:${h.c};--o:${h.o}">${sh}</g>`; }).join('');
-  const fig = side => `<svg class="hf-${side}" viewBox="0 0 250 650"><image href="img/body-${side}.svg" width="250" height="650"/>${draw(side)}</svg>`;
+  const fig = side => `<svg class="hf-${side}" viewBox="0 0 250 650"><image href="img/foto-${side}.webp" width="250" height="650"/>${draw(side)}</svg>`;
   return `<div class="hfig" aria-hidden="true"><svg width="0" height="0" style="position:absolute"><filter id="hf-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter></svg><div class="hf-rot">${fig('back')}${fig('front')}</div></div>`;
 }
 
 // panorama: todos os treinos lado a lado (bonequinhos de frente e costas, letra e tempo)
 function overviewHTML(hoje) {
-  const svg = (res, side) => `<svg viewBox="0 0 250 650"><image href="img/body-${side}.svg" width="250" height="650"/>${BODY_REG[side].map(([m, sh]) => { const v = res[m], h = heatT(v);
+  const svg = (res, side) => `<svg viewBox="0 0 250 650"><image href="img/foto-${side}.webp" width="250" height="650"/>${BODY_REG_F[side].map(([m, sh]) => { const v = res[m], h = heatT(v);
     return `<g class="mh${v > 0 ? '' : ' zero'}" style="--f:${h.c};--o:${h.o}">${sh}</g>`; }).join('')}</svg>`;
   const cards = Object.keys(PROGRAM).map(w => { const res = workoutMuscles(w);
     return `<button class="ov-card${w === hoje ? ' hoje' : ''}" data-act="open" data-w="${w}"><div class="ov-figs">${svg(res, 'front')}${svg(res, 'back')}</div><b>${w}</b><span>~${workoutTime(w).est} min</span></button>`; }).join('');
